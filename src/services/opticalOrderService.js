@@ -10,8 +10,8 @@ export class OpticalOrderService {
     patientId,
     patientName,
     patientPhone,
-    doctorName,
-    doctorLicense,
+    doctorName = 'Sin receta / Mostrador',
+    doctorLicense = '',
     odFormula = { sphere: 0, cylinder: 0, axis: 0, dnpMm: 31 },
     oiFormula = { sphere: 0, cylinder: 0, axis: 0, dnpMm: 31 },
     addition = 0, // Adición presbicia
@@ -21,8 +21,8 @@ export class OpticalOrderService {
     pricing = { totalAmount: 85000, insuranceCoverage: 30000, depositPaid: 25000 },
     insuranceName = 'OSDE 210'
   }) {
-    if (!patientId || !patientName || !doctorName) {
-      throw new Error('Faltan datos obligatorios para crear la orden de óptica');
+    if (!patientId || !patientName) {
+      throw new Error('Faltan datos obligatorios del paciente para crear la orden de óptica');
     }
 
     const orderId = `OPT-${Date.now().toString(36).slice(-4)}-${Math.random().toString(36).slice(2, 6)}`;
